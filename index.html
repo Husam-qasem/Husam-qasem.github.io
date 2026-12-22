@@ -14,15 +14,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}  
-    .profile-photo {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #8294ff;
-    margin-bottom: 30px;
-    box-shadow: 0 0 30px rgba(130,148,255,0.2);
 }
 
 html {
@@ -66,11 +57,22 @@ nav a:hover {
 }
 
 .hero {
-    min-height: 80vh;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 90px 12%;
+    padding: 80px 12%;
+}
+
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid #8294ff;
+    margin-bottom: 30px;
+    box-shadow: 0 0 35px rgba(130,148,255,0.25);
 }
 
 .tag {
@@ -109,6 +111,7 @@ h1 span {
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
+    transition: 0.3s;
 }
 
 .primary {
@@ -119,6 +122,10 @@ h1 span {
 .secondary {
     border: 1px solid #394155;
     color: white;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
 }
 
 section {
@@ -189,6 +196,10 @@ section {
     margin-bottom: 25px;
 }
 
+.contact .buttons {
+    justify-content: center;
+}
+
 footer {
     text-align: center;
     padding: 25px;
@@ -203,13 +214,18 @@ footer {
     }
 
     nav a {
-        margin-left: 10px;
+        margin-left: 8px;
         font-size: 11px;
     }
 
     .hero, section {
         padding-left: 7%;
         padding-right: 7%;
+    }
+
+    .profile-photo {
+        width: 145px;
+        height: 145px;
     }
 }
 </style>
@@ -228,36 +244,59 @@ footer {
 </nav>
 
 <header class="hero">
-    <img src="profile.webp" alt="Hosam Qasem" class="profile-photo">
+
+    <img
+        src="profile.webp"
+        alt="Hosam Qasem"
+        class="profile-photo"
+    >
+
     <div class="tag">WELCOME TO MY PORTFOLIO</div>
 
-    <h1>Hi, I'm <span>Hosam</span><br>
-    Computer Science Student.</h1>
+    <h1>
+        Hi, I'm <span>Hosam</span><br>
+        Computer Science Student.
+    </h1>
 
     <p>
-        I'm a Computer Science student at Universiti Teknologi Malaysia (UTM),
-        interested in Computer Networks, Cybersecurity, and Technology.
+        I'm a Computer Science student at
+        Universiti Teknologi Malaysia (UTM),
+        interested in Computer Networks,
+        Cybersecurity, and Technology.
         Welcome to my personal portfolio.
     </p>
 
     <div class="buttons">
-        <a href="#projects" class="btn primary">Explore My Work</a>
-        <a href="#contact" class="btn secondary">Contact Me</a>
+        <a href="#projects" class="btn primary">
+            Explore My Work
+        </a>
+
+        <a href="#contact" class="btn secondary">
+            Contact Me
+        </a>
     </div>
+
 </header>
 
 <section id="about">
+
     <h2 class="section-title">About Me</h2>
+
     <p class="about">
         My name is Hosam Qasem. I'm currently pursuing a
-        Bachelor of Computer Science (Computer Networks and Security)
-        with Honours at Universiti Teknologi Malaysia.
+        Bachelor of Computer Science (Computer Networks
+        and Security) with Honours at Universiti Teknologi
+        Malaysia.
+
         I'm passionate about learning how networks work,
-        understanding cybersecurity, and developing my technical skills.
+        understanding cybersecurity, and developing my
+        technical skills.
     </p>
+
 </section>
 
 <section id="skills">
+
     <h2 class="section-title">My Interests & Skills</h2>
 
     <div class="skills">
@@ -269,12 +308,15 @@ footer {
         <span class="skill">Problem Solving</span>
         <span class="skill">Web Development</span>
     </div>
+
 </section>
 
 <section id="projects">
+
     <h2 class="section-title">My Projects</h2>
 
     <div class="cards">
+
         <div class="card">
             <h3>My First Portfolio</h3>
             <p>
@@ -298,20 +340,39 @@ footer {
                 and cybersecurity fundamentals.
             </p>
         </div>
+
     </div>
+
 </section>
 
 <section id="contact" class="contact">
+
     <h2 class="section-title">Let's Connect</h2>
-    <p>Feel free to explore my profiles and connect with me.</p>
 
-    <div class="buttons" style="justify-content:center">
-        <a href="https://github.com/Husam-qasem"
-           target="_blank" class="btn primary">GitHub</a>
+    <p>
+        Feel free to explore my profiles and connect with me.
+    </p>
 
-        <a href="https://www.linkedin.com/"
-           target="_blank" class="btn secondary">LinkedIn</a>
+    <div class="buttons">
+
+        <a
+            href="https://github.com/Husam-qasem"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary">
+            GitHub
+        </a>
+
+        <a
+            href="https://www.linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn secondary">
+            LinkedIn
+        </a>
+
     </div>
+
 </section>
 
 <footer>
