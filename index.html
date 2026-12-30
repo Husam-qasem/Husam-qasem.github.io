@@ -1,15 +1,27 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Hosam Qasem | Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --bg: #080b12;
+    --surface: #111724;
+    --surface2: #151d2d;
+    --accent: #8294ff;
+    --accent2: #a8b5ff;
+    --text: #f5f5f5;
+    --muted: #aab1c0;
+    --border: #252e40;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -18,104 +30,164 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    background: #080b12;
-    color: #f5f5f5;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 82%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,18,0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    width: 82%;
+    max-width: 1200px;
+    margin: auto;
+    height: 75px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 9%;
-    border-bottom: 1px solid #202532;
-    position: sticky;
-    top: 0;
-    background: #080b12;
-    z-index: 10;
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 25px;
     font-weight: 800;
-    color: #8b9cff;
+    color: var(--accent);
+    letter-spacing: -1px;
 }
 
-nav a {
-    color: #b7bdca;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 14px;
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
 }
 
-nav a:hover {
-    color: #8b9cff;
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
 }
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO */
 
 .hero {
-    min-height: 85vh;
+    min-height: 88vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 12%;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.profile-photo {
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    object-position: center;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: rgba(102,119,255,.10);
+    filter: blur(120px);
     border-radius: 50%;
-    border: 3px solid #8294ff;
-    margin-bottom: 30px;
-    box-shadow: 0 0 35px rgba(130,148,255,0.25);
+    right: -150px;
+    top: 50px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    align-items: center;
+    gap: 60px;
 }
 
 .tag {
-    color: #8b9cff;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: clamp(40px, 7vw, 76px);
-    line-height: 1.15;
+    display: inline-block;
+    color: var(--accent);
+    background: rgba(130,148,255,.09);
+    border: 1px solid rgba(130,148,255,.25);
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
     margin-bottom: 25px;
 }
 
-h1 span {
-    color: #8b9cff;
+.hero h1 {
+    font-size: clamp(42px,6vw,75px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
 }
 
-.hero p {
-    color: #aab1c0;
-    max-width: 650px;
-    font-size: 17px;
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 620px;
 }
 
 .buttons {
     display: flex;
     gap: 15px;
-    margin-top: 35px;
+    margin-top: 32px;
     flex-wrap: wrap;
 }
 
 .btn {
-    padding: 13px 24px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    transition: 0.3s;
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
 }
 
 .primary {
-    background: #8294ff;
+    background: var(--accent);
     color: #080b12;
 }
 
@@ -125,51 +197,134 @@ h1 span {
 }
 
 .btn:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(130,148,255,.15);
 }
 
+.profile-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-frame {
+    width: 290px;
+    height: 350px;
+    border: 1px solid rgba(130,148,255,.5);
+    border-radius: 25px;
+    padding: 10px;
+    background: linear-gradient(145deg,#1c2540,#101522);
+    transform: rotate(3deg);
+    box-shadow: 0 0 70px rgba(130,148,255,.12);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    transform: rotate(-3deg);
+}
+
+.profile-label {
+    position: absolute;
+    bottom: 20px;
+    left: -20px;
+    background: #151d2d;
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 700;
+}
+
+/* GENERAL SECTIONS */
+
 section {
-    padding: 85px 12%;
+    padding: 95px 0;
+}
+
+.section-tag {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
 }
 
 .section-title {
-    font-size: 32px;
+    font-size: 35px;
+    letter-spacing: -1px;
     margin-bottom: 35px;
 }
 
-.about {
-    color: #aab1c0;
-    max-width: 750px;
+.section-title span {
+    color: var(--accent);
 }
 
-.cards {
+.about-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 35px;
 }
 
-.card {
-    background: #111724;
-    border: 1px solid #252e40;
-    border-radius: 14px;
+.about-text {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 25px;
-    transition: 0.3s;
+    border-radius: 15px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #8294ff;
+.info-box h3 {
+    color: var(--accent2);
+    margin-bottom: 15px;
 }
 
-.card h3 {
-    margin-bottom: 12px;
-    color: #a8b5ff;
+.info-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
-.card p {
-    color: #aab1c0;
+/* EDUCATION */
+
+.education-card {
+    background: linear-gradient(135deg,#141d30,#101521);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.education-card::after {
+    content: "UTM";
+    position: absolute;
+    right: 20px;
+    bottom: -25px;
+    font-size: 90px;
+    font-weight: 800;
+    color: rgba(130,148,255,.045);
+}
+
+.education-card h3 {
+    color: var(--accent2);
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
     font-size: 14px;
 }
+
+/* SKILLS */
 
 .skills {
     display: flex;
@@ -178,54 +333,238 @@ section {
 }
 
 .skill {
-    padding: 10px 17px;
-    background: #151d2d;
-    border: 1px solid #303b52;
-    border-radius: 8px;
+    padding: 12px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
     color: #c6ceff;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.skill:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* PROJECTS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 15px;
+    transition: .3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+.card-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 17px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.card-type {
+    display: inline-block;
+    color: var(--accent);
+    background: rgba(130,148,255,.09);
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ASSIGNMENTS */
+
+.assignment-card {
+    background: #101625;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.assignment-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.assignment-card h3 {
+    color: #c6ceff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.assignment-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.assignment-status {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a8b5ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* REFLECTION */
+
+.reflection {
+    background: linear-gradient(135deg,#121b2c,#0e1420);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 30px;
+    color: var(--muted);
     font-size: 14px;
 }
 
+/* CONTACT */
+
 .contact {
     text-align: center;
-    background: #101625;
+    background: radial-gradient(ellipse at center,rgba(100,117,255,.10),transparent 65%);
+}
+
+.contact .section-title {
+    margin-bottom: 15px;
 }
 
 .contact p {
-    color: #aab1c0;
-    margin-bottom: 25px;
+    color: var(--muted);
 }
 
 .contact .buttons {
     justify-content: center;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 27px;
     color: #777f90;
-    font-size: 13px;
-    border-top: 1px solid #202532;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
 }
 
-@media(max-width: 600px) {
-    nav {
-        padding: 18px 5%;
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+
+    .container,
+    .nav-inner {
+        width: 90%;
     }
 
-    nav a {
-        margin-left: 8px;
-        font-size: 11px;
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 80px 0;
     }
 
-    .hero, section {
-        padding-left: 7%;
-        padding-right: 7%;
+    .hero-description {
+        margin: auto;
     }
 
-    .profile-photo {
-        width: 145px;
-        height: 145px;
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile-wrap {
+        margin-top: 25px;
+    }
+
+    .profile-frame {
+        width: 230px;
+        height: 280px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101625;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    section {
+        padding: 70px 0;
     }
 }
 </style>
@@ -233,151 +572,515 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-    <div class="logo">HQ.</div>
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <div class="nav-inner">
+
+        <a href="#home" class="logo">HQ.</a>
+
+        <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#contact">Contact</a>
+        </div>
+
     </div>
 </nav>
 
-<header class="hero">
 
-    <img
-        src="profile.webp"
-        alt="Hosam Qasem"
-        class="profile-photo"
-    >
+<!-- HERO -->
 
-    <div class="tag">WELCOME TO MY PORTFOLIO</div>
+<header class="hero" id="home">
 
-    <h1>
-        Hi, I'm <span>Hosam</span><br>
-        Computer Science Student.
-    </h1>
+    <div class="container hero-content">
 
-    <p>
-        I'm a Computer Science student at
-        Universiti Teknologi Malaysia (UTM),
-        interested in Computer Networks,
-        Cybersecurity, and Technology.
-        Welcome to my personal portfolio.
-    </p>
+        <div class="reveal">
 
-    <div class="buttons">
-        <a href="#projects" class="btn primary">
-            Explore My Work
-        </a>
+            <div class="tag">WELCOME TO MY PORTFOLIO</div>
 
-        <a href="#contact" class="btn secondary">
-            Contact Me
-        </a>
+            <h1>
+                Hi, I'm <span>Hosam</span><br>
+                Computer Science Student.
+            </h1>
+
+            <p class="hero-description">
+                I'm a Computer Science student at Universiti
+                Teknologi Malaysia, passionate about Computer
+                Networks, Cybersecurity, and Technology.
+
+                This portfolio represents my academic journey,
+                projects, and continuous learning.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary">
+                    Explore My Work →
+                </a>
+
+                <a href="#contact" class="btn secondary">
+                    Let's Connect
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="profile-wrap reveal">
+
+            <div class="profile-frame">
+                <img src="profile.webp"
+                alt="Hosam Qasem"
+                class="profile-photo">
+            </div>
+
+            <div class="profile-label">
+                Computer Networks & Security
+            </div>
+
+        </div>
+
     </div>
 
 </header>
 
+
+<!-- ABOUT -->
+
 <section id="about">
 
-    <h2 class="section-title">About Me</h2>
+    <div class="container reveal">
 
-    <p class="about">
-        My name is Hosam Qasem. I'm currently pursuing a
-        Bachelor of Computer Science (Computer Networks
-        and Security) with Honours at Universiti Teknologi
-        Malaysia.
+        <div class="section-tag">INTRODUCTION</div>
 
-        I'm passionate about learning how networks work,
-        understanding cybersecurity, and developing my
-        technical skills.
-    </p>
+        <h2 class="section-title">
+            About <span>Me</span>
+        </h2>
+
+        <div class="about-grid">
+
+            <p class="about-text">
+                My name is Hosam Qasem. I'm currently pursuing
+                a Bachelor of Computer Science (Computer Networks
+                and Security) with Honours at Universiti Teknologi
+                Malaysia.
+
+                I'm interested in understanding how computer
+                networks operate, exploring cybersecurity,
+                and improving my programming and technical skills.
+
+                I believe in continuous learning, practical
+                experience, and developing new skills through
+                academic projects and personal work.
+            </p>
+
+            <div class="info-box">
+
+                <h3>Quick Information</h3>
+
+                <p>🎓 Universiti Teknologi Malaysia</p>
+                <p>💻 Computer Science Student</p>
+                <p>🌐 Computer Networks & Security</p>
+                <p>📍 Malaysia</p>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <div class="container reveal">
+
+        <div class="section-tag">MY ACADEMIC JOURNEY</div>
+
+        <h2 class="section-title">
+            My <span>Education</span>
+        </h2>
+
+        <div class="education-card">
+
+            <h3>Universiti Teknologi Malaysia (UTM)</h3>
+
+            <p>
+                Bachelor of Computer Science
+                (Computer Networks and Security) with Honours
+            </p>
+
+            <p>Johor Bahru, Malaysia</p>
+
+            <p>Undergraduate Student</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
 
 <section id="skills">
 
-    <h2 class="section-title">My Interests & Skills</h2>
+    <div class="container reveal">
 
-    <div class="skills">
-        <span class="skill">Computer Networks</span>
-        <span class="skill">Cybersecurity</span>
-        <span class="skill">C++ Programming</span>
-        <span class="skill">Linux</span>
-        <span class="skill">Networking Fundamentals</span>
-        <span class="skill">Problem Solving</span>
-        <span class="skill">Web Development</span>
+        <div class="section-tag">WHAT I'M LEARNING</div>
+
+        <h2 class="section-title">
+            My <span>Skills & Interests</span>
+        </h2>
+
+        <div class="skills">
+
+            <span class="skill">C++ Programming</span>
+            <span class="skill">HTML & CSS</span>
+            <span class="skill">Computer Networks</span>
+            <span class="skill">Cybersecurity</span>
+            <span class="skill">Linux</span>
+            <span class="skill">Networking Fundamentals</span>
+            <span class="skill">Problem Solving</span>
+            <span class="skill">Web Development</span>
+
+        </div>
+
     </div>
 
 </section>
+
+
+<!-- PROJECTS -->
 
 <section id="projects">
 
-    <h2 class="section-title">My Projects</h2>
+    <div class="container reveal">
 
-    <div class="cards">
+        <div class="section-tag">MY WORK</div>
 
-        <div class="card">
-            <h3>My First Portfolio</h3>
-            <p>
-                A personal website built using HTML and CSS
-                to introduce myself and showcase my learning journey.
-            </p>
-        </div>
+        <h2 class="section-title">
+            Projects & <span>Activities</span>
+        </h2>
 
-        <div class="card">
-            <h3>Programming Journey</h3>
-            <p>
-                Learning programming fundamentals and
-                developing problem-solving skills using C++.
-            </p>
-        </div>
+        <div class="cards">
 
-        <div class="card">
-            <h3>Networking Journey</h3>
-            <p>
-                Exploring computer networks, network architecture,
-                and cybersecurity fundamentals.
-            </p>
+            <div class="card">
+
+                <div class="card-number">PROJECT 01</div>
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    Building my personal portfolio using
+                    HTML and CSS to present my profile,
+                    academic work, and learning journey.
+                </p>
+
+                <span class="card-type">WEB DEVELOPMENT</span>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-number">PROJECT 02</div>
+
+                <h3>C++ Programming</h3>
+
+                <p>
+                    Exploring programming fundamentals,
+                    conditional statements, and
+                    problem-solving techniques.
+                </p>
+
+                <span class="card-type">PROGRAMMING</span>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-number">PROJECT 03</div>
+
+                <h3>Networking Studies</h3>
+
+                <p>
+                    Learning networking concepts,
+                    network architecture, and
+                    cybersecurity fundamentals.
+                </p>
+
+                <span class="card-type">NETWORKING</span>
+
+            </div>
+
         </div>
 
     </div>
 
 </section>
+
+
+<!-- ASSIGNMENTS -->
+
+<section id="assignments">
+
+    <div class="container reveal">
+
+        <div class="section-tag">UNIVERSITY WORK</div>
+
+        <h2 class="section-title">
+            Academic <span>Assignments</span>
+        </h2>
+
+        <div class="cards">
+
+            <div class="assignment-card">
+
+                <h3>Assignment 01</h3>
+
+                <p>
+                    Add your first university assignment
+                    and a short description here.
+                </p>
+
+                <span class="assignment-status">
+                    PDF / DOCUMENT TO BE ADDED
+                </span>
+
+            </div>
+
+            <div class="assignment-card">
+
+                <h3>Assignment 02</h3>
+
+                <p>
+                    Add your second assignment, including
+                    its subject and academic details.
+                </p>
+
+                <span class="assignment-status">
+                    PDF / DOCUMENT TO BE ADDED
+                </span>
+
+            </div>
+
+            <div class="assignment-card">
+
+                <h3>Assignment 03</h3>
+
+                <p>
+                    Add another academic task, project,
+                    or coursework submission.
+                </p>
+
+                <span class="assignment-status">
+                    PDF / DOCUMENT TO BE ADDED
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REFLECTION -->
+
+<section id="reflections">
+
+    <div class="container reveal">
+
+        <div class="section-tag">PERSONAL DEVELOPMENT</div>
+
+        <h2 class="section-title">
+            My <span>Reflections</span>
+        </h2>
+
+        <div class="reflection">
+
+            My university journey is an opportunity to
+            develop both academically and personally.
+
+            Through lectures, assignments, projects,
+            and different learning experiences, I aim
+            to improve my technical knowledge,
+            communication skills, teamwork, and
+            problem-solving abilities.
+
+            I believe every experience contributes
+            to my growth as a future computer science
+            professional.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+
+    <div class="container reveal">
+
+        <div class="section-tag">MILESTONES</div>
+
+        <h2 class="section-title">
+            Achievements & <span>Certificates</span>
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-number">01</div>
+
+                <h3>Academic Development</h3>
+
+                <p>
+                    Continuously developing my knowledge
+                    through university coursework.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-number">02</div>
+
+                <h3>Technical Learning</h3>
+
+                <p>
+                    Building foundational skills in
+                    programming and computer networks.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-number">03</div>
+
+                <h3>Personal Growth</h3>
+
+                <p>
+                    Improving my communication,
+                    teamwork, and technical abilities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
 
 <section id="contact" class="contact">
 
-    <h2 class="section-title">Let's Connect</h2>
+    <div class="container reveal">
 
-    <p>
-        Feel free to explore my profiles and connect with me.
-    </p>
+        <div class="section-tag">GET IN TOUCH</div>
 
-    <div class="buttons">
+        <h2 class="section-title">
+            Let's <span>Connect</span>
+        </h2>
 
-        <a
-            href="https://github.com/Husam-qasem"
+        <p>
+            Thank you for visiting my portfolio.
+            Feel free to explore my work and connect with me.
+        </p>
+
+        <div class="buttons">
+
+            <a href="https://github.com/Husam-qasem"
             target="_blank"
             rel="noopener noreferrer"
             class="btn primary">
-            GitHub
-        </a>
+                GitHub ↗
+            </a>
 
-        <a
-            href="https://www.linkedin.com/"
+            <!-- Replace this with your real LinkedIn profile -->
+            <a href="https://www.linkedin.com/"
             target="_blank"
             rel="noopener noreferrer"
             class="btn secondary">
-            LinkedIn
-        </a>
+                LinkedIn ↗
+            </a>
+
+        </div>
 
     </div>
 
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
+
     © 2026 Hosam Qasem. All Rights Reserved.
+
 </footer>
+
+
+<script>
+
+// Mobile navigation
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
 
 </body>
 </html>
+```
