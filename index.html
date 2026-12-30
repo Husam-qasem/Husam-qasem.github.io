@@ -727,16 +727,18 @@ footer {
 }
 
 /* PC PROJECT PHOTO GALLERY */
-.pc-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:25px;position:relative;z-index:2}
-.pc-gallery a{display:block;min-width:0;overflow:hidden;background:#090911;border:1px solid rgba(255,255,255,.13)}
-.pc-gallery img{display:block;width:100%;height:118px;object-fit:cover;transition:transform .45s,filter .45s;filter:saturate(.88)}
-.pc-gallery a:hover img{transform:scale(1.07);filter:saturate(1.15)}
-.pc-gallery span{display:block;padding:9px 7px;color:var(--cyan);font-size:8px;letter-spacing:.8px}
-.pc-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;position:relative;z-index:2}
-.pc-details div{padding:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
-.pc-details b{display:block;color:var(--purple);font-size:8px;letter-spacing:1px;margin-bottom:7px}
-.pc-details span{display:block;color:#aaa8ba;font-size:9px;line-height:1.7}
-@media(max-width:600px){.pc-gallery img{height:90px}.pc-details{grid-template-columns:1fr}.pc-gallery span{font-size:7px}}
+.pc-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;position:relative;z-index:2}
+.pc-gallery a{display:block;min-width:0;overflow:hidden;background:#090911;border:1px solid rgba(255,255,255,.15);border-radius:10px}
+.pc-gallery a:first-child{grid-column:1/-1}
+.pc-gallery img{display:block;width:100%;height:180px;object-fit:cover;object-position:center;transition:transform .5s,filter .5s;filter:saturate(.96);background:#090911}
+.pc-gallery a:first-child img{height:300px;object-fit:contain;background:#08080d}
+.pc-gallery a:hover img{transform:scale(1.035);filter:saturate(1.12)}
+.pc-gallery span{display:block;padding:11px 13px;color:var(--cyan);font-size:9px;letter-spacing:1px;background:rgba(255,255,255,.025)}
+.pc-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px;position:relative;z-index:2}
+.pc-details div{padding:15px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:8px}
+.pc-details b{display:block;color:var(--purple);font-size:9px;letter-spacing:1px;margin-bottom:8px}
+.pc-details span{display:block;color:#c1bfd0;font-size:10px;line-height:1.75}
+@media(max-width:600px){.pc-gallery{grid-template-columns:1fr 1fr;gap:8px}.pc-gallery img{height:125px}.pc-gallery a:first-child img{height:220px}.pc-details{grid-template-columns:1fr}.pc-gallery span{font-size:8px}}
 
 </style>
 </head>
@@ -956,10 +958,10 @@ footer {
    </p>
    <span class="project-tag">COMPUTER HARDWARE / TEAMWORK</span>
    <div class="project-art">PC</div>
-   <div class="pc-gallery" aria-label="Photos from the PC disassembly and reassembly activity">
-    <a href="https://github.com/user-attachments/assets/33bfbb61-d858-4052-ae9b-c073ebc879be" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/33bfbb61-d858-4052-ae9b-c073ebc879be" alt="PC hardware laboratory activity — photo 1"><span>01 / OPEN PHOTO ↗</span></a>
-    <a href="https://github.com/user-attachments/assets/2f247566-1139-4682-a0d5-95dbc81a9856" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/2f247566-1139-4682-a0d5-95dbc81a9856" alt="PC hardware laboratory activity — photo 2"><span>02 / OPEN PHOTO ↗</span></a>
-    <a href="https://github.com/user-attachments/assets/abc63b12-e71e-47e4-b15f-f7a2befd7096" target="_blank" rel="noopener noreferrer"><img src="https://github.com/user-attachments/assets/abc63b12-e71e-47e4-b15f-f7a2befd7096" alt="PC hardware laboratory activity — photo 3"><span>03 / OPEN PHOTO ↗</span></a>
+   <div class="pc-gallery" aria-label="Original photos from the PC disassembly and reassembly activity">
+    <a href="pc-lab-02.webp" target="_blank" rel="noopener noreferrer"><img src="pc-lab-02.webp" alt="Desktop computer internal components during the hardware laboratory activity"><span>01 / HARDWARE DETAIL — VIEW FULL IMAGE ↗</span></a>
+    <a href="pc-lab-01.webp" target="_blank" rel="noopener noreferrer"><img src="pc-lab-01.webp" alt="Team working on the desktop computer during disassembly"><span>02 / TEAMWORK ↗</span></a>
+    <a href="pc-lab-03.webp" target="_blank" rel="noopener noreferrer"><img src="pc-lab-03.webp" alt="PC disassembly and reassembly laboratory activity"><span>03 / LAB SESSION ↗</span></a>
    </div>
    <div class="pc-details">
     <div><b>MY ROLE</b><span>Collaborated in the complete teardown and rebuild</span></div>
